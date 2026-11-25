@@ -3,66 +3,48 @@
 @section('title', 'Daftar Kursus')
 
 @section('content')
-<div class="d-flex justify-content-between align-items-center mb-3">
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
     <div>
         <h1 class="h3 mb-1">Daftar Kursus</h1>
-        <p class="text-muted mb-0">Data diambil dari MySQL melalui Eloquent.</p>
+        <p class="text-muted mb-0">Cari berdasarkan kode atau nama kursus, lalu saring berdasarkan status.</p>
     </div>
     <a href="{{ route('courses.create') }}" class="btn btn-primary">
         + Tambah Kursus
     </a>
 </div>
 
-<div class="card">
-    <div class="card-body p-0">
-        <div class="table-responsive">
-            <table class="table table-striped mb-0 align-middle">
-                <thead>
-                    <tr>
-                        <th>Kode</th>
-                        <th>Nama</th>
-                        <th>Biaya</th>
-                        <th>Kuota</th>
-                        <th>Mulai</th>
-                        <th>Status</th>
-                        <th class="text-end">Aksi</th>
-                    </tr>
-                </thead>
-                <tbody>
-                @forelse ($courses as $course)
-                    <tr>
-                        <td>{{ $course->code }}</td>
-                        <td>{{ $course->name }}</td>
-                        <td>Rp {{ number_format($course->fee, 0, ',', '.') }}</td>
-                        <td>{{ $course->quota }}</td>
-                        <td>{{ $course->start_date?->format('d/m/Y') }}</td>
-                        <td>{{ ucfirst($course->status) }}</td>
-                        <td class="text-end">
-                            <div class="d-flex gap-1 justify-content-end flex-wrap">
-                                <a href="{{ route('courses.show', $course) }}"
-                                   class="btn btn-sm btn-outline-primary">Detail</a>
-                                <a href="{{ route('courses.edit', $course) }}"
-                                   class="btn btn-sm btn-outline-secondary">Edit</a>
-                                <form method="POST"
-                                      action="{{ route('courses.destroy', $course) }}"
-                                      onsubmit="return confirm('Hapus kursus {{ $course->code }}?')">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="btn btn-sm btn-outline-danger">Hapus</button>
-                                </form>
-                            </div>
-                        </td>
-                    </tr>
-                @empty
-                    <tr>
-                        <td colspan="7" class="text-center py-4 text-muted">
-                            Belum ada data kursus.
-                        </td>
-                    </tr>
-                @endforelse
-                </tbody>
-            </table>
-        </div>
+<form id="course-search-form" method="GET" action="{{ route('courses.index') }}" class="row g-2 mb-3">
+    <div class="col-md-6">
+        <input type="search"
+               id="live-search"
+               name="q"
+               value="{{ $search }}"
+               class="form-control"
+               placeholder="Cari kode atau nama kursus...">
     </div>
+
+    <div class="col-md-3">
+        <select id="status-filter" name="status" class="form-select">
+            <option value="">Semua status</option>
+            <option value="open" @selected($status === 'open')>Open</option>
+            <option value="closed" @selected($status === 'closed')>Closed</option>
+            <option value="draft" @selected($status === 'draft')>Draft</option>
+        </select>
+    </div>
+
+    <div class="col-md-3 d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Cari</button>
+        <a href="{{ route('courses.index') }}" class="btn btn-outline-secondary">Reset</a>
+    </div>
+</form>
+
+<div id="course-loading" class="alert alert-info py-2 d-none" role="status">
+    Memuat daftar kursus...
 </div>
+
+<div id="course-error" class="alert alert-danger py-2 d-none" role="alert">
+    Gagal memuat hasil kursus. Silakan coba lagi atau gunakan tombol Cari.
+</div>
+
+@include('courses._results')
 @endsection
