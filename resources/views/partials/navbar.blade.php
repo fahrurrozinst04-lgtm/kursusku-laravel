@@ -33,6 +33,9 @@
                         Laporan
                     </a>
                 </li>
+
+                {{-- Menu Login / Logout / Profil --}}
+                @include('partials.auth-menu')
             </ul>
         </div>
     </div>

@@ -15,11 +15,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             CourseSeeder::class,
             ParticipantSeeder::class,
-        ]);
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+            AdminUserSeeder::class,   // akun admin: admin / Admin#12345
         ]);
     }
 }
