@@ -39,14 +39,16 @@
             <dd class="col-sm-9">{{ ucfirst($course->status) }}</dd>
         </dl>
     </div>
-    <div class="card-footer">
-        <form method="POST"
-              action="{{ route('courses.destroy', $course) }}"
-              onsubmit="return confirm('Hapus kursus {{ $course->code }}?')">
-            @csrf
-            @method('DELETE')
-            <button type="submit" class="btn btn-outline-danger">Hapus</button>
-        </form>
-    </div>
+    @can('admin')
+        <div class="card-footer">
+            <form method="POST"
+                  action="{{ route('courses.destroy', $course) }}"
+                  onsubmit="return confirm('Hapus kursus {{ $course->code }}?')">
+                @csrf
+                @method('DELETE')
+                <button type="submit" class="btn btn-outline-danger">Hapus</button>
+            </form>
+        </div>
+    @endcan
 </div>
 @endsection

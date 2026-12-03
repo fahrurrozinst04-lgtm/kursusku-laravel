@@ -15,7 +15,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             CourseSeeder::class,
             ParticipantSeeder::class,
-            AdminUserSeeder::class,   // akun admin: admin / Admin#12345
+            AdminUserSeeder::class,   // admin / Admin#12345 dan operator / Operator#12345
         ]);
     }
 }

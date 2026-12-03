@@ -5,8 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Course;
 use App\Models\Enrollment;
 use App\Models\Participant;
+use App\Services\EnrollmentService;
 use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
 
 class EnrollmentController extends Controller
 {
@@ -19,12 +19,11 @@ class EnrollmentController extends Controller
         return view('enrollments.index', compact('enrollments'));
     }
 
-    public function create()
+    public function create(Request $request)
     {
         $participants = Participant::orderBy('name')->get();
 
-        // Di project KursusKu, status course adalah draft|open|closed.
-        // Panduan menulis "active". Yang setara agar kursus tampil di form adalah "open".
+        // Status course adalah draft|open|closed. Yang bisa didaftarkan hanya "open".
         $courses = Course::where('status', 'open')
             ->orderBy('name')
             ->get();
@@ -32,34 +31,26 @@ class EnrollmentController extends Controller
         return view('enrollments.create', compact('participants', 'courses'));
     }
 
-    public function store(Request $request)
+    public function store(Request $request, EnrollmentService $service)
     {
         $data = $request->validate(
             [
                 'participant_id' => ['required', 'exists:participants,id'],
-                'course_id' => [
-                    'required',
-                    'exists:courses,id',
-                    Rule::unique('enrollments')->where(
-                        fn ($query) => $query->where(
-                            'participant_id',
-                            $request->participant_id
-                        )
-                    ),
-                ],
+                'course_id'      => ['required', 'exists:courses,id'],
             ],
             [
                 'participant_id.required' => 'Participant wajib dipilih.',
-                'participant_id.exists' => 'Participant tidak ditemukan.',
-                'course_id.required' => 'Course wajib dipilih.',
-                'course_id.exists' => 'Course tidak ditemukan.',
-                'course_id.unique' => 'Participant ini sudah terdaftar pada course tersebut.',
+                'participant_id.exists'   => 'Participant tidak ditemukan.',
+                'course_id.required'      => 'Course wajib dipilih.',
+                'course_id.exists'        => 'Course tidak ditemukan.',
             ]
         );
 
-        $data['status'] = 'registered';
-
-        Enrollment::create($data);
+        // Cek open / kuota / duplikasi dilakukan di service (sama dengan form publik).
+        $service->enroll(
+            Participant::findOrFail($data['participant_id']),
+            Course::findOrFail($data['course_id']),
+        );
 
         return redirect()
             ->route('enrollments.index')

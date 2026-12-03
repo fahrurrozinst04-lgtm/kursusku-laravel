@@ -19,34 +19,12 @@ class HomeController extends Controller
             'total_enrollments' => Enrollment::count(),
         ];
 
-        $featured = [
-            [
-                'code' => 'WEB-01',
-                'name' => 'Web Dasar',
-                'description' => 'Belajar struktur HTML dan CSS dasar.',
-            ],
-            [
-                'code' => 'PHP-01',
-                'name' => 'PHP Dasar',
-                'description' => 'Belajar variabel, function, form, dan logika PHP.',
-            ],
-            [
-                'code' => 'LAR-01',
-                'name' => 'Laravel Fundamental',
-                'description' => 'Belajar route, controller, Blade, dan MVC.',
-            ],
-            [
-                'code' => 'UI-01',
-                'name' => 'UI Web Dasar',
-                'description' => 'Belajar prinsip tampilan web yang rapi.',
-            ],
-            [
-                'code' => 'JS-01',
-                'name' => 'JavaScript Dasar',
-                'description' => 'Belajar event, DOM, dan interaksi di halaman.',
-            ],
-        ];
+        // Kursus yang sedang dibuka, diambil dari database (bukan data statis).
+        $openCourses = Course::where('status', 'open')
+            ->orderBy('start_date')
+            ->limit(6)
+            ->get();
 
-        return view('home', compact('siteName', 'featured', 'stats'));
+        return view('home', compact('siteName', 'openCourses', 'stats'));
     }
 }

@@ -5,11 +5,12 @@
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
     <div>
-        <h1 class="h3 mb-1">Daftar Kursus</h1>
-        <p class="text-muted mb-0">Cari berdasarkan kode atau nama kursus, lalu saring berdasarkan status.</p>
+        <div class="eyebrow">Staff Course Management</div>
+        <h1 class="h3 fw-bold mb-1">Kelola Course</h1>
+        <p class="text-muted mb-0">Admin dan Operator dapat memperbarui course. Aksi delete hanya tersedia untuk Admin.</p>
     </div>
     <a href="{{ route('courses.create') }}" class="btn btn-primary">
-        + Tambah Kursus
+        Tambah Course
     </a>
 </div>
 

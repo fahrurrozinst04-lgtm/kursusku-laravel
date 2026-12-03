@@ -28,6 +28,25 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
+    public const ROLE_ADMIN = 'admin';
+    public const ROLE_OPERATOR = 'operator';
+    public const ROLES = [self::ROLE_ADMIN, self::ROLE_OPERATOR];
+
+    public function isAdmin(): bool
+    {
+        return $this->role === self::ROLE_ADMIN;
+    }
+
+    public function isOperator(): bool
+    {
+        return $this->role === self::ROLE_OPERATOR;
+    }
+
+    public function isStaff(): bool
+    {
+        return in_array($this->role, self::ROLES, true);
+    }
+
     /**
      * Get the attributes that should be cast.
      *

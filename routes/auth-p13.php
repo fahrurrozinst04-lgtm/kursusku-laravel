@@ -9,8 +9,7 @@ Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->name('login.attempt');
 
-    Route::get('/daftar', [AuthController::class, 'showRegister'])->name('register');
-    Route::post('/daftar', [AuthController::class, 'register'])->name('register.store');
+    // Registrasi akun mandiri dihapus: akun staff hanya dibuat Admin lewat menu "Akun Staff".
 
     Route::get('/lupa-password', [AuthController::class, 'showForgot'])->name('password.request');
     Route::post('/lupa-password', [AuthController::class, 'sendResetLink'])->name('password.email');

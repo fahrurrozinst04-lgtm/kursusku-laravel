@@ -20,6 +20,7 @@
                 <thead>
                     <tr>
                         <th>Participant</th>
+                        <th>Email</th>
                         <th>Course</th>
                         <th>Start Date</th>
                         <th>Status</th>
@@ -28,14 +29,20 @@
                 <tbody>
                     @forelse ($enrollments as $enrollment)
                         <tr>
-                            <td>{{ $enrollment->participant->name }}</td>
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <x-avatar :participant="$enrollment->participant" :size="36" />
+                                    <span>{{ $enrollment->participant->name }}</span>
+                                </div>
+                            </td>
+                            <td>{{ $enrollment->participant->email }}</td>
                             <td>{{ $enrollment->course->name }}</td>
                             <td>{{ $enrollment->course->start_date?->format('d/m/Y') }}</td>
                             <td>{{ $enrollment->status }}</td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="4" class="text-center py-4 text-muted">Belum ada enrollment.</td>
+                            <td colspan="5" class="text-center py-4 text-muted">Belum ada enrollment.</td>
                         </tr>
                     @endforelse
                 </tbody>

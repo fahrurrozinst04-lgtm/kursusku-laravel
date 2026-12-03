@@ -63,41 +63,8 @@ class AuthController extends Controller
         $user = $request->user();
         $user->forceFill(['last_login_at' => now()])->save();
 
-        return redirect()->intended(route('profile.show'))
+        return redirect()->intended(route('dashboard'))
             ->with('success', 'Selamat datang, '.$user->name.'.');
-    }
-
-    /* ---------- DAFTAR ---------- */
-
-    public function showRegister()
-    {
-        return view('auth.register');
-    }
-
-    public function register(Request $request): RedirectResponse
-    {
-        $data = $request->validate([
-            'name'     => ['required', 'string', 'max:100'],
-            'username' => ['required', 'alpha_dash', 'min:3', 'max:50', 'unique:users,username'],
-            'email'    => ['required', 'email', 'max:255', 'unique:users,email'],
-            'password' => ['required', 'confirmed', PasswordRule::min(8)->letters()->mixedCase()->numbers()->symbols()],
-        ]);
-
-        $user = new User();
-        $user->forceFill([
-            'name'     => $data['name'],
-            'username' => $data['username'],
-            'email'    => $data['email'],
-            'password' => Hash::make($data['password']),
-            'role'     => 'user',
-            'status'   => 'aktif',
-        ])->save();
-
-        Auth::login($user);
-        $request->session()->regenerate();
-        $user->forceFill(['last_login_at' => now()])->save();
-
-        return redirect()->route('profile.show')->with('success', 'Akun berhasil dibuat.');
     }
 
     /* ---------- LOGOUT ---------- */

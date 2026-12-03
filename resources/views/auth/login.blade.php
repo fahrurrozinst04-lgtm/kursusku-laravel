@@ -5,7 +5,7 @@
 <div class="card card-auth">
     <div class="card-body p-4">
         <h1 class="h4 fw-bold mb-1">Selamat datang 👋</h1>
-        <p class="text-muted small mb-4">Masuk dengan username atau email untuk melanjutkan.</p>
+        <p class="text-muted small mb-4">Login khusus staff (Admin / Operator). Masuk dengan username atau email.</p>
 
         <form method="POST" action="{{ route('login.attempt') }}" novalidate>
             @csrf
@@ -41,7 +41,7 @@
             <button type="submit" class="btn btn-success w-100">Masuk</button>
         </form>
 
-        <p class="text-center small mt-3 mb-1">Belum punya akun? <a href="{{ route('register') }}">Daftar sekarang</a></p>
+        <p class="text-center small mt-3 mb-1">Ingin mendaftar kursus? <a href="{{ route('registration.create') }}">Daftar sebagai peserta</a></p>
         <p class="text-center small mb-0"><a href="{{ url('/') }}">← Kembali ke Beranda</a></p>
     </div>
 </div>

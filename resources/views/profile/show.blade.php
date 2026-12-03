@@ -7,7 +7,7 @@
         <h1 class="h4 fw-bold mb-1">Profil Saya</h1>
         <p class="text-muted small mb-0">Perbarui identitas, kontak, email login, dan password Anda.</p>
     </div>
-    <a href="{{ url('/') }}" class="btn btn-outline-secondary btn-sm">Kembali ke Beranda</a>
+    <a href="{{ route('dashboard') }}" class="btn btn-outline-secondary btn-sm">Kembali ke Dashboard</a>
 </div>
 
 <div class="row g-4">

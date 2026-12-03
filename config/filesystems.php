@@ -47,6 +47,16 @@ return [
             'report' => false,
         ],
 
+        // UAS Project 15: foto Participant disimpan langsung di public/uploads/participants
+        // sehingga tidak perlu `php artisan storage:link` (aman di Windows/Laragon & hosting).
+        'participants' => [
+            'driver' => 'local',
+            'root' => public_path('uploads/participants'),
+            'visibility' => 'public',
+            'throw' => false,
+            'report' => false,
+        ],
+
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),

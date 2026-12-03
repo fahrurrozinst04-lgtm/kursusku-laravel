@@ -1,14 +1,113 @@
 @import 'bootstrap/dist/css/bootstrap.min.css';
 
-body {
-    background: #f7f8fa;
+:root {
+    --kk-green: #0f6b57;
+    --kk-green-dark: #0b5444;
+    --kk-line: #e3e8e6;
 }
 
-.navbar-brand {
+body {
+    background: #f4f7f6;
+}
+
+/* ---------- Navbar ---------- */
+.navbar-kk {
+    background: #fff;
+    border-bottom: 1px solid var(--kk-line);
+}
+.navbar-kk .navbar-brand {
     font-weight: 800;
     letter-spacing: -0.03em;
+    color: #12332b;
+}
+.navbar-kk .nav-link {
+    color: #3c534d;
+    font-weight: 500;
+    border-bottom: 2px solid transparent;
+}
+.navbar-kk .nav-link.active {
+    color: var(--kk-green);
+    border-bottom-color: var(--kk-green);
+}
+.brand-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: var(--kk-green);
+    color: #fff;
+    font-weight: 800;
+}
+.user-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .25rem .75rem .25rem .3rem;
+    border: 1px solid var(--kk-line);
+    border-radius: 8px;
+    background: #f1f7f5;
+}
+.user-chip .initial {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #12332b;
+    color: #fff;
+    font-size: .8rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.card {
-    border: 1px solid #e6e8ee;
+/* ---------- Tombol & kartu ---------- */
+.btn-success,
+.btn-primary {
+    --bs-btn-bg: var(--kk-green);
+    --bs-btn-border-color: var(--kk-green);
+    --bs-btn-hover-bg: var(--kk-green-dark);
+    --bs-btn-hover-border-color: var(--kk-green-dark);
+    --bs-btn-active-bg: var(--kk-green-dark);
+    --bs-btn-active-border-color: var(--kk-green-dark);
+    --bs-btn-disabled-bg: var(--kk-green);
+    --bs-btn-disabled-border-color: var(--kk-green);
 }
+.btn-outline-primary {
+    --bs-btn-color: var(--kk-green);
+    --bs-btn-border-color: var(--kk-green);
+    --bs-btn-hover-bg: var(--kk-green);
+    --bs-btn-hover-border-color: var(--kk-green);
+    --bs-btn-active-bg: var(--kk-green);
+    --bs-btn-active-border-color: var(--kk-green);
+}
+.card {
+    border: 1px solid var(--kk-line);
+    border-radius: 14px;
+}
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    font-size: .72rem;
+    font-weight: 700;
+    color: var(--kk-green);
+}
+.avatar {
+    object-fit: cover;
+    background: #dfe7e4;
+}
+
+/* ---------- Matriks hak akses ---------- */
+.rbac-table th {
+    font-size: .72rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: #6b7d77;
+}
+.rbac-table .col-active {
+    background: #eaf4f1;
+    font-weight: 600;
+}
+.rbac-yes { color: var(--kk-green); }
+.rbac-no  { color: #b42318; }

@@ -25,6 +25,16 @@ class Course extends Model
         ];
     }
 
+    public function isOpen(): bool
+    {
+        return $this->status === 'open';
+    }
+
+    public function isFull(): bool
+    {
+        return $this->enrollments()->count() >= $this->quota;
+    }
+
     public function enrollments(): HasMany
     {
         return $this->hasMany(Enrollment::class);
